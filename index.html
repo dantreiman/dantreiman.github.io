@@ -12,719 +12,181 @@
     </script>
 
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-
-    <!-- Skills Donut Chart -->
-    <script type="text/javascript">
-        google.charts.load("current", {packages:["corechart"]});
-        google.charts.setOnLoadCallback(drawDonutChart);
-        function drawDonutChart() {
-            var data = google.visualization.arrayToDataTable([
-                ['Task', 'Hours per Day'],
-                ['Machine Learning',      25],
-                ['Software Engineering',  25],
-                ['System Architecture',   20],
-                ['Applied Math',          15],
-                ['Tool Development',      15]
-            ]);
-
-            var options = {
-                backgroundColor: '#292929',
-                enableInteractivity: false,
-                legend: 'none',
-                pieSliceText: 'label',
-                pieHole: 0.33,
-                pieSliceBorderColor: '#292929',
-                slices: {
-                    0: { color: '#587ffc', highlightedColor: '#819efd' },  // Machine Learning  92a5fd
-                    1: { color: '#494D5F', highlightedColor: '#757a95' },  // Software Engineering
-                    2: { color: '#37465B', highlightedColor: '#566e8f' }, // System Architecture
-                    3: { color: '#8458B3', highlightedColor: '#b296cf' },  // Applied Math
-                    4: { color: '#c1a8f0', highlightedColor: '#d0bdf4' },  // Tool Development
-                },
-                tooltip: {
-                    text: 'percentage',
-                    trigger: 'none',
-                },
-                chartArea: {
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    width:'100%',
-                    height:'100%'
-                },
-                height: '600px',
-                width: '100%',
-                pieSliceTextStyle: {
-                    color: '#FFFFFF',
-                    bold: false,
-                    fontName: 'HelveticaNeue-Light, Helvetica Neue Light, Helvetica, sans-serif',
-                    fontSize: 14,
-                },
-            };
-
-            var chart = new google.visualization.PieChart(document.getElementById('donut-chart-div'));
-            chart.draw(data, options);
-
-            google.visualization.events.addListener(chart, 'onmouseover', function(event) {
-                // Highlight pie slice
-                var row = event['row']
-                var slices = options['slices'];
-                if (row in slices) {
-                    var row_element_index = 0;
-                    if (row > 0) {
-                        row_element_index = 5 - row;
-                    }
-                    var slice = slices[row];
-                    var highlightedColor = slice['highlightedColor'];
-                    var children = document.querySelectorAll('#donut-chart-div svg g path:first-of-type');
-                    children[row_element_index].style.fill = highlightedColor;
-                }
-            });
-
-            google.visualization.events.addListener(chart, 'onmouseout', function(event) {
-                // Unhighlight pie slice
-                // Highlight pie slice
-                var row = event['row']
-                var slices = options['slices'];
-                if (row in slices) {
-                    var row_element_index = 0;
-                    if (row > 0) {
-                        row_element_index = 5 - row;
-                    }
-                    var slice = slices[row];
-                    var unhighlightedColor = slice['color'];
-                    var children = document.querySelectorAll('#donut-chart-div svg g path:first-of-type');
-                    children[row_element_index].style.fill = unhighlightedColor;
-                }
-            });
-        }
-        window.addEventListener('resize', drawDonutChart, false);
-    </script>
-
-    <!-- Projects Tree Map -->
-    <script type="text/javascript">
-        google.charts.load('current', {'packages':['treemap']});
-        google.charts.setOnLoadCallback(drawTreeChart);
-        function drawTreeChart() {
-            var data = google.visualization.arrayToDataTable([
-                ['Project',                'Parent',                 'Size',  'Score (color)',    'URL'],
-                ['Projects',               null,                      0,       1,                 null],
-                ['Group Equivariant CNNs', 'Projects',                10,      10,                'https://github.com/dantreiman/scale-equivariant-decomposed-convolution'],
-                ['Style Transfer Video',   'Projects',                8,       8,                 'select'],
-                ['Leigh Woods',            'Style Transfer Video',    8,       8,                 'https://www.youtube.com/watch?v=5PxW-6TYIF4'],
-                ['Bicycle Day',            'Style Transfer Video',    8,       8,                 '/bicycle_day/index.html'],
-                ['Video as Style',         'Style Transfer Video',    8,       8,                 'none'],
-                ['Video Creation',         'Projects',                8,       8,                 'none'],
-                ['Feature Inversion',      'Projects',                4,       4,                 '/feature_inversion/index.html'],
-                ['Kaggle',                 'Projects',                3,       3,                 'select'],
-                ['Cell Segmentation',      'Kaggle',                  1,       1,                 'none'],
-                ['ARC',                    'Kaggle',                  3,       3,                 'none'],
-                ['Cellular Automata',      'Projects',                4,       4,                 'select'],
-                ['SmoothLife',             'Cellular Automata',       4,       4,                 'https://github.com/dantreiman/convolving-automaton'],
-                ['Shadertoy',              'Cellular Automata',       4,       4,                 'https://www.shadertoy.com/user/sparrow'],
-                ['Neural CA',              'Cellular Automata',       4,       4,                 '/anura/index.html'],
-            ]);
-
-            tree = new google.visualization.TreeMap(document.getElementById('treemap-chart-div'));
-
-            tree.draw(data, {
-                enableHighlight: true,
-                eventsConfig: {
-                    highlight: ['mousein'],
-                    unhighlight: ['mouseout'],
-                    rollup: [],
-                    drilldown: ['click'],
-                },
-                backgroundColor: '#494D5F',
-                minHighlightColor: '#5AFFE7',
-                midHighlightColor: '#5AFFE7',
-                maxHighlightColor: '#a6a3ff',
-                minColor: '#00ad94',
-                midColor: '#00ad94',
-                maxColor: '#726EFF',
-                headerHeight: 0,
-                showScale: false,
-                showTooltips: false,  // TODO: use tooltips as image previews
-                textStyle: {
-                    color: '#FFFFFF',
-                    bold: false,
-                    fontName: 'HelveticaNeue-Light, Helvetica Neue Light, Helvetica, sans-serif',
-                    fontSize: 14,
-                },
-            });
-
-            function go_to_link(url) {
-                var timeout = setTimeout(function(){
-                    window.location.replace(url);
-                    return true;
-                }, 300);
-
-                if (window.location = url){
-                    clearTimeout(timeout);
-                    return true;
-                }
-                else {
-                    if (window.location.href = url){
-                        clearTimeout(timeout);
-                        return true;
-                    }
-                    else {
-                        clearTimeout(timeout);
-                        window.location.replace(url);
-                        return true;
-                    }
-                }
-                return false;
-            };
-
-            google.visualization.events.addListener(tree, 'select', function() {
-                var selection = tree.getSelection();
-                var selected = selection[0]
-                if (selected.row != null) {
-                    var url = data.getFormattedValue(selected.row, 4);
-                    if (url == 'none') {
-                        tree.setSelection([]);  // Leaf node without a link, do nothing.
-                    }
-                    else if (url == 'select') {
-                        return;  // Selectable leaf node, drill down.
-                    }
-                    else {
-                        go_to_link(url);  // Leaf node with a URL, follow the link
-                    }
-                    tree.setSelection([]);  // Leaf node without a link, do nothing.
-                }
-            });
-        }
-        window.addEventListener('resize', drawTreeChart, false);
-    </script>
-
-    <!-- Resume Timelines -->
-    <script type="text/javascript">
-    </script>
-
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
-
-    <!-- Map CSS -->
-    <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v0.53.0/mapbox-gl.css" />
-
-    <!-- Timeline CSS -->
-    <link rel="stylesheet" href="./assets/css/timeline.css" />
-
-    <!-- Libs CSS -->
-    <link rel="stylesheet" href="./assets/css/libs.bundle.css" />
-
-    <!-- Theme CSS -->
-    <link rel="stylesheet" href="./assets/css/theme.bundle.css" />
-
-    <!-- Site-specific custom CSS -->
-    <link rel="stylesheet" href="./assets/css/custom.css" />
-
-    <!-- Title -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Daniel Treiman, Principal Computational Engineer at Xcimer Energy." />
+    <link rel="shortcut icon" href="/assets/favicon/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
     <title>Daniel Treiman</title>
 </head>
 <body>
+<div class="page">
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-sky">
-    <div class="container">
+    <header>
+        <h1>Daniel Treiman</h1>
+        <p class="tagline">Principal Computational Engineer, Xcimer Energy</p>
+        <ul class="links">
+            <li><a href="https://www.linkedin.com/in/danieltreiman/">LinkedIn</a></li>
+            <li><a href="https://github.com/dantreiman">GitHub</a></li>
+            <li><a href="https://scholar.google.com/citations?user=J0QD5RMAAAAJ&amp;hl=en">Google Scholar</a></li>
+            <li><a href="https://docs.google.com/document/d/1mtrPBnflbAXb0VSBMSQDZqC1yfI38i1x4-I9SAB__zk/edit?usp=sharing">Résumé</a></li>
+        </ul>
+    </header>
 
-        <!-- Toggler -->
-<!--        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">-->
-<!--            <span class="navbar-toggler-icon"></span>-->
-<!--        </button>-->
+    <main>
+        <section id="about">
+            <h2>About</h2>
+            <p>
+                I am Principal Computational Engineer at <a href="https://xcimer.energy">Xcimer Energy</a>,
+                where we are working to make laser-driven inertial fusion a practical source of energy.
+            </p>
+            <p>
+                My background is in applied machine learning, high performance computing,
+                compiler and language design, and visual programming tools. I like building
+                tools for research productivity, visualization, and content creation.
+            </p>
+            <p>
+                Before Xcimer I was a staff machine learning engineer at Predibase, and led the
+                AI and machine learning group at AliveCor, where we used machine learning to
+                provide remote cardiological services. In 2007 I co-founded
+                <a href="https://gamesalad.com">GameSalad</a>, a game development platform that
+                allows anyone to create a game with a visual programming interface.
+            </p>
+        </section>
 
-        <!-- Dark Code Theme Button -->
-        <!--        <button type="button" class="light-dark-toggle" data-label="Dark Code Toggle" aria-label="Dark code theme" data-title="Dark code theme"></button>-->
-
-        <!-- Collapse -->
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-
-            <!-- Navigation -->
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <h1>
-                        <a class="nav-link" href="/index.html" >
-                            Daniel Treiman
-                        </a>
-                    </h1>
+        <section id="projects">
+            <h2>Projects</h2>
+            <ul class="projects">
+                <li>
+                    <h3><a href="https://github.com/dantreiman/scale-equivariant-decomposed-convolution">Group Equivariant CNNs</a></h3>
+                    <p>Scale-equivariant decomposed convolution</p>
+                </li>
+                <li>
+                    <h3>Style Transfer Video</h3>
+                    <ul>
+                        <li><a href="https://www.youtube.com/watch?v=5PxW-6TYIF4">Leigh Woods</a></li>
+                        <li><a href="/bicycle_day/">Bicycle Day</a></li>
+                        <li>Video as Style</li>
+                    </ul>
+                </li>
+                <li>
+                    <h3>Cellular Automata</h3>
+                    <ul>
+                        <li><a href="https://github.com/dantreiman/convolving-automaton">SmoothLife</a></li>
+                        <li><a href="https://www.shadertoy.com/user/sparrow">Shadertoy</a></li>
+                        <li><a href="/anura/">Neural CA</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <h3><a href="/feature_inversion/">Feature Inversion</a></h3>
+                </li>
+                <li>
+                    <h3>Kaggle</h3>
+                    <ul>
+                        <li>Cell Segmentation</li>
+                        <li>ARC</li>
+                    </ul>
+                </li>
+                <li>
+                    <h3>Video Creation</h3>
                 </li>
             </ul>
+        </section>
 
-            <!-- Button -->
-            <a class="navbar-btn btn btn-sm btn-primary lift ms-auto" href="#" target="_blank" style="visibility: hidden;">
-            </a>
+        <section id="timeline">
+            <h2>Timeline</h2>
+            <ol class="timeline">
+                <li class="current">
+                    <time>2023 – present</time>
+                    <div class="entry">
+                        <h3>Principal Computational Engineer</h3>
+                        <span class="org">Xcimer Energy</span>
+                    </div>
+                </li>
+                <li>
+                    <time>2021 – 2023</time>
+                    <div class="entry">
+                        <h3>Staff Machine Learning Engineer</h3>
+                        <span class="org">Predibase</span>
+                    </div>
+                </li>
+                <li>
+                    <time>2019 – 2021</time>
+                    <div class="entry">
+                        <h3>AI/ML Tech Lead</h3>
+                        <span class="org">AliveCor</span>
+                    </div>
+                </li>
+                <li>
+                    <time>2017 – 2019</time>
+                    <div class="entry">
+                        <h3>Senior Software Engineer</h3>
+                        <span class="org">AliveCor</span>
+                    </div>
+                </li>
+                <li>
+                    <time>2017</time>
+                    <div class="entry">
+                        <h3>Senior Software Engineer</h3>
+                        <span class="org">Google Area 120</span>
+                    </div>
+                </li>
+                <li>
+                    <time>2015 – 2017</time>
+                    <div class="entry">
+                        <h3>Senior Software Engineer</h3>
+                        <span class="org">YouTube TV</span>
+                    </div>
+                </li>
+                <li>
+                    <time>2013 – 2015</time>
+                    <div class="entry">
+                        <h3>Co-founder, CTO</h3>
+                        <span class="org">Weaver Labs</span>
+                    </div>
+                </li>
+                <li>
+                    <time>2007 – 2012</time>
+                    <div class="entry">
+                        <h3>Co-founder</h3>
+                        <span class="org">GameSalad</span>
+                    </div>
+                </li>
+                <li>
+                    <time>2007</time>
+                    <div class="entry">
+                        <h3>Software Engineer</h3>
+                        <span class="org">Epic Systems</span>
+                    </div>
+                </li>
+                <li>
+                    <time>2003 – 2005</time>
+                    <div class="entry">
+                        <h3>Research Assistant</h3>
+                        <span class="org">Rice University</span>
+                    </div>
+                </li>
+                <li>
+                    <time>2002 – 2006</time>
+                    <div class="entry">
+                        <h3>B.S. Computer Science and Mathematics</h3>
+                        <span class="org">Gustavus Adolphus College</span>
+                    </div>
+                </li>
+            </ol>
+        </section>
+    </main>
 
-        </div>
+    <footer>
+        <p>© 2026 Daniel Treiman</p>
+        <ul class="links">
+            <li><a href="https://www.linkedin.com/in/danieltreiman/">LinkedIn</a></li>
+            <li><a href="https://github.com/dantreiman">GitHub</a></li>
+            <li><a href="https://scholar.google.com/citations?user=J0QD5RMAAAAJ&amp;hl=en">Google Scholar</a></li>
+            <li><a href="https://docs.google.com/document/d/1mtrPBnflbAXb0VSBMSQDZqC1yfI38i1x4-I9SAB__zk/edit?usp=sharing">Résumé</a></li>
+        </ul>
+    </footer>
 
-    </div>
-</nav>
-
-<!-- FIRST ROW -->
-<section class="py-7 py-md-9 border-bottom">
-    <div class="container">
-        <div class="row">
-            <div id="padding-override-left" class="d-none d-md-block col-12 col-md-8 col-lg-8 col-xl-4" data-aos="fade-up" data-aos-delay="50">
-                <!-- Skills -->
-                <h2 class="text-center">Skills</h2>
-                <!-- Skills Donut Chart -->
-                <div id="donut-chart-div" style="width: 100%; height: 388px;"></div>
-            </div>
-            <div class="col-12 col-md-8 col-lg-8 col-xl-4" data-aos="fade-up">
-                <!-- Heading -->
-                <h2>
-                    About
-                </h2>
-                <!-- Text -->
-                <p class="text-gray-500 mb-6 mb-md-0">
-                    I am technical lead of the AI and Machine Learning group at AliveCor, where we use machine learning to provide remote cardiological services.
-                    I specialize in applied ML, high performance computing, compiler/language design, and visual programming tools.
-                </p>
-                <p class="text-gray-500 mb-6 mb-md-0">
-                    In 2007 I co-founded <a href="https://gamesalad.com">GameSalad</a>, a game development
-                    platform that allows anyone to create a game with a visual programming interface.
-                </p>
-                <p class="text-gray-500 mb-6 mb-md-0">
-                    Today, I work on machine learning problems with an emphasis on building tools for research productivity, visualization, and content creation.
-                </p>
-            </div>
-            <div id="padding-override-right" class="d-block col-12 col-md-8 col-lg-8 col-xl-4" data-aos="fade-up" data-aos-delay="100">
-                <!-- Projects -->
-                <h2 class="text-center">Projects</h2>
-                <!-- Projects Tree Map -->
-                <div id="treemap-chart-div" style="width: 100%; height: 500px;"></div>
-            </div>
-        </div> <!-- / .row -->
-    </div> <!-- / .container -->
-</section>
-
-<!-- RESUME TIMELINE -->
-<section class="py-7 py-md-9 border-bottom">
-    <div class="container">
-        <div id="padding-override-left-right" class="row align-items-center justify-content-center">
-            <h2 class="left">Work Timeline</h2>
-<!--            Years: 2002 to 2021  (19 years)  -->
-<!--            apx. 15 height units per year    -->
-<!--            h = 296 - (y - 2002) * 16.6        -->
-            <!-- Timeline for medium to large screens, 3 column graphics center text left and right -->
-            <svg class="timeline-chart d-none d-md-block" width="540" height="1260" viewBox="0 0 120 300" aria-labelledby="title desc" role="img">
-                <!-- Timeline -->
-                <g class="timeline">
-                    <rect x="49" y="0" width="0.25" height="300" fill="#E5EAF5"></rect> <!-- vertical -->
-                    <rect x="46.625" y="294" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2003 start -->
-                    <text x="56" y="294" font-size="0.3em" dy=".25em" fill="E5EAF5">2003</text>
-                    <rect x="46.625" y="277.5" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2004 -->
-<!--                    <text x="56" y="261" font-size="0.3em" dy=".25em">2005</text>-->
-                    <rect x="46.625" y="262.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2005 -->
-                    <rect x="46.625" y="246.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2006 -->
-                    <rect x="46.625" y="230.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2007 -->
-                    <rect x="46.625" y="214.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2008 -->
-                    <rect x="46.625" y="198.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2009 -->
-                    <rect x="46.625" y="182.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2010 -->
-                    <text x="56" y="182" font-size="0.3em" dy=".25em">2010</text>
-                    <rect x="46.625" y="166.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2011 -->
-                    <rect x="46.625" y="150.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2012 -->
-                    <rect x="46.625" y="134.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2013 -->
-                    <rect x="46.625" y="118.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2014 -->
-                    <rect x="46.625" y="102.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2015 -->
-                    <text x="56" y="102" font-size="0.3em" dy=".25em">2015</text>
-                    <rect x="46.625" y="86.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2016 -->
-                    <rect x="46.625" y="70.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2017 -->
-                    <rect x="46.625" y="54.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2018 -->
-                    <rect x="46.625" y="38.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2019 -->
-                    <rect x="46.625" y="22.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2020 -->
-                    <text x="56" y="22.0" font-size="0.3em" dy=".25em">2020</text>
-                    <rect x="46.625" y="6.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2021 -->
-                </g>
-
-
-                <!-- Work Resume -->
-                <g class="bar">
-                    <rect x="38" y="30" width="16" height="8" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>
-                    <rect x="38" y="0" width="8" height="38" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>  <!-- Sept 2017 – Present -->
-                    <text y="33" font-size="0.3em" dy=".25em">
-                        <tspan x="62" color="#E5EAF5" dy="0em">Machine Learning Tech Lead</tspan>
-                        <tspan x="62" color="#E5EAF5" dy="1.25em" font-size="0.8em">AliveCor, Inc</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="58" y="27.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="58" y="27.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="58" y="41.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="127.5" y="27.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="129" y="27.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="127.5" y="41.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">
-                    <rect x="30" y="42" width="16" height="8" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>
-                    <rect x="38" y="38" width="8" height="12" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>  <!-- June 2017 - Sept 2017 -->
-                    <text y="45" font-size="0.3em" dy=".25em">
-                        <tspan x="-33" dy="0em">Senior Software Engineer</tspan>
-                        <tspan x="-33" dy="1.25em" font-size="0.8em">Google Area 120</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="-36" y="39.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="-36" y="39.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="-36" y="53.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="24.5" y="39.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="26" y="39.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24.5" y="53.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">
-                    <rect x="38" y="81" width="16" height="8" fill="#587ffc" fill-opacity="0.55" rx="4" ry="4"></rect>
-                    <rect x="38" y="50" width="8" height="39" fill="#587ffc" fill-opacity="0.55" rx="4" ry="4"></rect>  <!-- March 2015 – June 2017 -->
-                    <text y="84.5" font-size="0.3em" dy=".25em">
-                        <tspan x="62" dy="0em">Senior Software Engineer</tspan>
-                        <tspan x="62" dy="1.25em" font-size="0.8em">YouTube TV</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="58" y="78.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="58" y="78.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="58" y="92.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="120.5" y="78.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="122" y="78.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="120.5" y="92.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">
-                    <rect x="30" y="125" width="16" height="8" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>
-                    <rect x="38" y="89" width="8" height="44" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>  <!-- May 2013 – March 2015 -->
-                    <text class="timeline-label" y="128" font-size="0.3em" dy=".25em">
-                        <tspan x="-17" dy="0em">Co-founder, CTO</tspan>
-                        <tspan x="-17" dy="1.25em" font-size="0.8em">Weaver Labs</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="-20" y="122.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="-20" y="122.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="-20" y="136.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="24.5" y="122.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="26" y="122.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24.5" y="136.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">
-                    <rect x="38" y="210" width="16" height="8" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>
-                    <rect x="38" y="133" width="8" height="85" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>  <!-- Jul 2007 - Nov 2012 -->
-                    <text y="213" font-size="0.3em" dy=".25em">
-                        <tspan x="62" dy="0em">Co-founder</tspan>
-                        <tspan x="62" dy="1.25em" font-size="0.8em">GameSalad</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="58" y="207.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="58" y="207.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="58" y="221.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="90.5" y="207.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="92" y="207.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="90.5" y="221.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">
-                    <rect x="30" y="229" width="16" height="8" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>
-                    <rect x="38" y="218" width="8" height="19" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>  <!-- Jan 2007 - Jul 2007 -->
-                    <text y="232" font-size="0.3em" dy=".25em">
-                        <tspan x="-18" dy="0em">Software Engineer</tspan>
-                        <tspan x="-18" dy="1.25em" font-size="0.8em">Epic Systems</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="-22" y="226.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="-22" y="226.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="-22" y="240.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="24.5" y="226.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="26" y="226.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24.5" y="240.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">  <!-- Gustavus -->
-                    <rect x="30" y="289" width="16" height="8" fill="#587ffc" fill-opacity="0.55" rx="4" ry="4"></rect>
-                    <rect x="38" y="237" width="8" height="60" fill="#587ffc" fill-opacity="0.55" rx="4" ry="4"></rect>  <!-- 2002 - 2006 -->
-                    <text x="-34" y="291" font-size="0.3em" dy=".25em">
-                        <tspan x="-34">B.S. Comp. Sci. and Math</tspan>
-                        <tspan x="-34" dy="1.25em" font-size="0.8em">Gustavus Adolphus College</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="-38" y="286.5" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="-38" y="286.5" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="-38" y="299.5" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="24.5" y="286.5" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="26" y="286.5" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24.5" y="299.5" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">  <!-- Rice -->
-                    <rect x="52" y="279" width="16" height="8" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>
-                    <rect x="52" y="242" width="8" height="45" fill="#726EFF" fill-opacity="0.45    " rx="4" ry="4"></rect>  <!-- 2003 - 2005 -->
-                    <text y="281" font-size="0.3em" dy=".25em">
-                        <tspan x="74">Research Assistant</tspan>
-                        <tspan x="74" dy="1.25em" font-size="0.8em">Rice University</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="70" y="276.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="70" y="276.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="70" y="290.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="118.5" y="276.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="120" y="276.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="118.5" y="290.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-
-                <!-- Personal / Side Projects -->
-
-            </svg>
-            <!-- Timeline for small screens, 2 column graphics left text right -->
-            <svg class="timeline-chart d-block d-md-none" width="385" height="900" viewBox="-14 0 106 300" aria-labelledby="title desc" role="img">
-                <!-- Timeline -->
-                <g class="timeline">
-                    <rect x="0" y="0" width="0.25" height="300" fill="#E5EAF5"></rect> <!-- vertical -->
-                    <rect x="-5" y="294" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2003 start -->
-                    <text x="-18" y="294" font-size="0.3em" dy=".25em" fill="E5EAF5">2003</text>
-                    <rect x="-5" y="277.5" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2004 -->
-                    <!--                    <text x="56" y="261" font-size="0.3em" dy=".25em">2005</text>-->
-                    <rect x="-5" y="262.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2005 -->
-                    <rect x="-5" y="246.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2006 -->
-                    <rect x="-5" y="230.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2007 -->
-                    <rect x="-5" y="214.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2008 -->
-                    <rect x="-5" y="198.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2009 -->
-                    <rect x="-5" y="182.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2010 -->
-                    <text x="-18" y="182" font-size="0.3em" dy=".25em">2010</text>
-                    <rect x="-5" y="166.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2011 -->
-                    <rect x="-5" y="150.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2012 -->
-                    <rect x="-5" y="134.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2013 -->
-                    <rect x="-5" y="118.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2014 -->
-                    <rect x="-5" y="102.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2015 -->
-                    <text x="-18" y="102" font-size="0.3em" dy=".25em">2015</text>
-                    <rect x="-5" y="86.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2016 -->
-                    <rect x="-5" y="70.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2017 -->
-                    <rect x="-5" y="54.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2018 -->
-                    <rect x="-5" y="38.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2019 -->
-                    <rect x="-5" y="22.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2020 -->
-                    <text x="-18" y="22.0" font-size="0.3em" dy=".25em">2020</text>
-                    <rect x="-5" y="6.0" width="5" height="0.25" fill="#E5EAF5"></rect>  <!-- 2021 -->
-                </g>
-
-
-                <!-- Work Resume -->
-                <g class="bar">
-                    <rect x="6" y="30" width="16" height="8" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>
-                    <rect x="6" y="0" width="8" height="38" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>  <!-- Sept 2017 – Present -->
-                    <text y="23" font-size="0.3em" dy=".25em">
-                        <tspan x="28" color="#E5EAF5" dy="0em">Machine Learning Tech Lead</tspan>
-                        <tspan x="28" color="#E5EAF5" dy="1.25em" font-size="0.8em">AliveCor, Inc</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="24" y="17.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="24" y="17.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24" y="31.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="91.5" y="17.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="93" y="17.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="91.5" y="31.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">
-                    <rect x="6" y="42" width="16" height="8" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>
-                    <rect x="6" y="38" width="8" height="12" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>  <!-- June 2017 - Sept 2017 -->
-                    <text y="45" font-size="0.3em" dy=".25em">
-                        <tspan x="28" dy="0em">Senior Software Engineer</tspan>
-                        <tspan x="28" dy="1.25em" font-size="0.8em">Google Area 120</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="24" y="39.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="24" y="39.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24" y="53.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="86" y="39.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="87.5" y="39.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="86" y="53.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">
-                    <rect x="6" y="81" width="16" height="8" fill="#587ffc" fill-opacity="0.55" rx="4" ry="4"></rect>
-                    <rect x="6" y="50" width="8" height="39" fill="#587ffc" fill-opacity="0.55" rx="4" ry="4"></rect>  <!-- March 2015 – June 2017 -->
-                    <text y="84.5" font-size="0.3em" dy=".25em">
-                        <tspan x="28" dy="0em">Senior Software Engineer</tspan>
-                        <tspan x="28" dy="1.25em" font-size="0.8em">YouTube TV</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="24" y="78.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="24" y="78.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24" y="92.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="86.5" y="78.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="88" y="78.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="86.5" y="92.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">
-                    <rect x="6" y="125" width="16" height="8" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>
-                    <rect x="6" y="89" width="8" height="44" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>  <!-- May 2013 – March 2015 -->
-                    <text class="timeline-label" y="128" font-size="0.3em" dy=".25em">
-                        <tspan x="28" dy="0em">Co-founder, CTO</tspan>
-                        <tspan x="28" dy="1.25em" font-size="0.8em">Weaver Labs</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="24" y="122.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="24" y="122.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24" y="136.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="70.5" y="122.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="72" y="122.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="70.5" y="136.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">
-                    <rect x="6" y="210" width="16" height="8" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>
-                    <rect x="6" y="133" width="8" height="85" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>  <!-- Jul 2007 - Nov 2012 -->
-                    <text y="213" font-size="0.3em" dy=".25em">
-                        <tspan x="28" dy="0em">Co-founder</tspan>
-                        <tspan x="28" dy="1.25em" font-size="0.8em">GameSalad</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="24" y="207.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="24" y="207.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24" y="221.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="56.5" y="207.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="58" y="207.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="56.5" y="221.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">
-                    <rect x="6" y="229" width="16" height="8" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>
-                    <rect x="6" y="218" width="8" height="19" fill="#08c6ab" fill-opacity="0.5" rx="4" ry="4"></rect>  <!-- Jan 2007 - Jul 2007 -->
-                    <text y="232" font-size="0.3em" dy=".25em">
-                        <tspan x="28" dy="0em">Software Engineer</tspan>
-                        <tspan x="28" dy="1.25em" font-size="0.8em">Epic Systems</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="24" y="226.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="24" y="226.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24" y="240.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="70.5" y="226.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="72" y="226.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="70.5" y="240.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">  <!-- Gustavus -->
-                    <rect x="6" y="289" width="16" height="8" fill="#587ffc" fill-opacity="0.55" rx="4" ry="4"></rect>
-                    <rect x="6" y="237" width="8" height="60" fill="#587ffc" fill-opacity="0.55" rx="4" ry="4"></rect>  <!-- 2002 - 2006 -->
-                    <text x="-34" y="292" font-size="0.3em" dy=".25em">
-                        <tspan x="28">B.S. Comp. Sci. and Math</tspan>
-                        <tspan x="28" dy="1.25em" font-size="0.8em">Gustavus Adolphus College</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="24" y="287.5" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="24" y="287.5" width="0.5" height="12.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="24" y="299.5" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="86.5" y="287.5" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="88" y="287.5" width="0.5" height="12.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="86.5" y="299.5" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-                <g class="bar">  <!-- Rice -->
-                    <rect x="18" y="279" width="16" height="8" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>
-                    <rect x="18" y="242" width="8" height="45" fill="#726EFF" fill-opacity="0.45" rx="4" ry="4"></rect>  <!-- 2003 - 2005 -->
-                    <text y="268" font-size="0.3em" dy=".25em">
-                        <tspan x="34">Research Assistant</tspan>
-                        <tspan x="34" dy="1.25em" font-size="0.8em">Rice University</tspan>
-                    </text>
-                    <g class="bracket">
-                        <rect x="30" y="263.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- [ -->
-                        <rect x="30" y="263.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="30" y="277.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-
-                        <rect x="78.5" y="263.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>      <!-- ] -->
-                        <rect x="80" y="263.0" width="0.5" height="14.0" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                        <rect x="78.5" y="277.0" width="2.0" height="0.5" fill="#E5EAF5" fill-opacity="1.0"></rect>
-                    </g>
-                </g>
-
-                <!-- Personal / Side Projects -->
-
-            </svg>
-        </div> <!-- / .row -->
-    </div> <!-- / .container -->
-</section>
-
-
-<!-- FOOTER -->
-<footer class="py-7 py-md-9 bg-footer-gradient">
-    <div class="container">
-        <div class="row">
-            <div class="col-12 col-md-4 col-lg-3">
-            </div>
-            <div class="fw-bold col-12 col-md-8 col-lg-4">
-
-                <!-- Brand -->
-<!--                <img src="./assets/img/brand.svg" alt="..." class="footer-brand img-fluid mb-2">-->
-                Daniel Treiman
-                <!-- Text -->
-                <p class="text-gray-500 mb-2">
-                    2021
-                </p>
-
-                <!-- Social -->
-                <ul class="list-unstyled list-inline list-social mb-6 mb-md-0">
-                    <li class="list-inline-item list-social-item me-3">
-                        <a href="https://www.linkedin.com/in/danieltreiman/" class="text-decoration-none">
-                            <img src="/assets/img/icons/social/linkedin.svg" class="list-social-icon" alt="...">
-                        </a>
-                    </li>
-                    <li class="list-inline-item list-social-item me-3">
-                        <a href="https://github.com/dantreiman" class="text-decoration-none">
-                            <img src="/assets/img/icons/social/github.svg" class="list-social-icon" alt="...">
-                        </a>
-                    </li>
-                    <li class="list-inline-item list-social-item me-3">
-                        <a href="https://scholar.google.com/citations?user=J0QD5RMAAAAJ&hl=en" class="text-decoration-none">
-                            <img src="/assets/img/icons/social/google_scholar.svg" class="list-social-icon" alt="...">
-                        </a>
-                    </li>
-                </ul>
-
-            </div>
-            <div class="col-6 col-md-4 col-lg-2">
-
-                <!-- Heading -->
-                <h6 class="fw-bold text-uppercase text-heading-light">
-                    Connect
-                </h6>
-
-                <!-- List -->
-                <ul class="list-unstyled text-gray-400 mb-6 mb-md-8 mb-lg-0">
-                    <li class="mb-3">
-                        <a href="https://docs.google.com/document/d/1mtrPBnflbAXb0VSBMSQDZqC1yfI38i1x4-I9SAB__zk/edit?usp=sharing" class="text-reset">
-                            Online Resume
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div> <!-- / .row -->
-    </div> <!-- / .container -->
-</footer>
-
-<!-- JAVASCRIPT -->
-<!-- Map JS -->
-<script src='https://api.mapbox.com/mapbox-gl-js/v0.53.0/mapbox-gl.js'></script>
-
-<!-- Vendor JS -->
-<script src="./assets/js/vendor.bundle.js"></script>
-
-<!-- Theme JS -->
-<script src="./assets/js/theme.bundle.js"></script>
-
+</div>
 </body>
 </html>
