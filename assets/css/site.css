@@ -1,0 +1,230 @@
+/* danieltreiman.io — single stylesheet, no framework. */
+
+:root {
+    --bg: #fafaf7;
+    --text: #212b38;
+    --muted: #5b6676;
+    --rule: #d9dde5;
+    --accent: #4b46c8;   /* purple */
+    --accent-2: #067a6a; /* teal */
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #292929;
+        --text: #e5eaf5;
+        --muted: #a3a9b8;
+        --rule: #494d5f;
+        --accent: #a6a3ff;
+        --accent-2: #5affe7;
+    }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 300 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 3rem max(1.25rem, env(safe-area-inset-right)) 3rem max(1.25rem, env(safe-area-inset-left));
+}
+
+a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+a:hover { color: var(--accent-2); }
+
+a:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+h1, h2, h3 {
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+    letter-spacing: -0.02em;
+}
+
+h1 a { color: inherit; text-decoration: none; }
+
+h2 {
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+}
+
+h3 { font-size: 1.0625rem; }
+
+p { margin: 0 0 1em; }
+
+section {
+    padding-top: 2.5rem;
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+/* Header and footer */
+
+.tagline {
+    margin: 0.5rem 0 1.25rem;
+    font-size: 1.125rem;
+    color: var(--muted);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+}
+
+/* Comfortable tap targets on touch screens */
+.links a {
+    display: inline-block;
+    padding: 0.4rem 0;
+}
+
+footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+footer p { margin-bottom: 0.5rem; }
+
+/* Projects */
+
+.projects {
+    display: grid;
+    gap: 1.75rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.projects ul {
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.projects ul li { padding: 0.15rem 0; }
+
+.projects p {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.also {
+    margin: 2rem 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+/* Timeline */
+
+.timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+}
+
+.timeline time {
+    padding-top: 0.1rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.timeline .entry {
+    position: relative;
+    padding: 0 0 1.5rem 1.5rem;
+    border-left: 1px solid var(--rule);
+}
+
+.timeline li:last-child .entry { padding-bottom: 0; }
+
+.timeline .entry::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 0.5rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.timeline li.current .entry::before { background: var(--accent-2); }
+
+.timeline .org {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+/* Image gallery (project pages) */
+
+.gallery {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* iPad portrait and up */
+
+@media (min-width: 700px) {
+    .page { padding-top: 5rem; padding-bottom: 4rem; }
+    .projects, .gallery { grid-template-columns: 1fr 1fr; }
+    .timeline li { grid-template-columns: 9rem 1fr; }
+    .timeline time { font-size: 0.9375rem; }
+}
+
+@media print {
+    :root { --bg: #fff; --text: #000; --muted: #444; --accent: #000; --accent-2: #000; }
+}
